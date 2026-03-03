@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import type { Locale, LocalizedText } from "./types";
 
 interface I18nContextValue {
@@ -15,11 +15,24 @@ export interface I18nProviderProps {
   children: React.ReactNode;
 }
 
-export function I18nProvider({
-  defaultLocale = "en",
-  children,
-}: I18nProviderProps) {
-  const [locale, setLocale] = useState<Locale>(defaultLocale);
+export function I18nProvider({ defaultLocale = "en", children }: I18nProviderProps) {
+  const [locale, setLocale] = useState<Locale>(() => {
+    try {
+      const saved = localStorage.getItem("app-locale");
+      if (saved === "en" || saved === "th") return saved;
+    } catch {
+      // ignore
+    }
+    return defaultLocale;
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("app-locale", locale);
+    } catch {
+      // ignore
+    }
+  }, [locale]);
 
   function toggleLocale(current: Locale) {
     setLocale(current === "en" ? "th" : "en");
