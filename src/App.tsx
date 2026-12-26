@@ -13,6 +13,7 @@ import { isSameTrip, useFavorites } from "./favorites";
 import { ClearButton } from "./components/ClearButton";
 import { FavoriteTrips } from "./components/FavoriteTrips";
 import { RouteResult } from "./components/RouteResult";
+import { Spaceship } from "./components/Spaceship";
 import { StationCode } from "./components/StationCode";
 import { StationDrawer } from "./components/StationDrawer";
 
@@ -44,6 +45,24 @@ const CLEAR_LABEL = {
 
 const VIEW_KEY = "app-view";
 
+/** Easter egg: after this many switches, the title changes in random ways. */
+const SWITCHES_BEFORE_SURPRISE = 10;
+const TITLE_EFFECTS = ["flip", "whirl", "train", "drop", "jelly", "lift"];
+const SPACESHIP_CHANCE = 0.05;
+/** When the screen is fully white, which hides the change of view. */
+const WHITEOUT_MS = 5500;
+
+/** Starts just after the laser fires, then shakes harder until the whiteout. */
+const shakeScreen = (parts: Iterable<Element>) => {
+  const steps = 100;
+  const frames = Array.from({ length: steps + 1 }, (_, i) => {
+    const strength = Math.max(0, i / steps - 0.64) ** 1.5 * 80;
+    const offset = () => (Math.random() * 2 - 1) * strength;
+    return { transform: `translate(${offset()}px, ${offset()}px)` };
+  });
+  for (const part of parts) part.animate(frames, WHITEOUT_MS);
+};
+
 /** The first visit starts at Siam. Later ones reopen the last view used. */
 const loadAtSiam = () => {
   try {
@@ -57,6 +76,11 @@ function App() {
   const { locale, toggleLocale, t } = useI18n();
   /** Hides the origin input, which then stays Siam. */
   const [atSiam, setAtSiam] = useState(loadAtSiam);
+  const [titleEffect, setTitleEffect] = useState("flip");
+  const switchCount = useRef(0);
+  const spaceshipSeen = useRef(false);
+  const [underAttack, setUnderAttack] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
   const [trip, setTrip] = useState<Trip>({
     from: atSiam ? getStation(SIAM) : null,
     to: null,
@@ -78,9 +102,19 @@ function App() {
     }
   }, [atSiam]);
 
+  const switchView = () => {
+    setAtSiam(!atSiam);
+    switchCount.current += 1;
+    if (switchCount.current <= SWITCHES_BEFORE_SURPRISE) return;
+
+    // A CSS animation only restarts when its name changes, so never repeat.
+    const others = TITLE_EFFECTS.filter((effect) => effect !== titleEffect);
+    setTitleEffect(others[Math.floor(Math.random() * others.length)]);
+  };
+
   const updateTrip = (next: Trip) => {
     setTrip(next);
-    if (next.from?.code !== SIAM) setAtSiam(false);
+    if (atSiam && next.from?.code !== SIAM) switchView();
   };
 
   const openField = (next: TripField) => {
@@ -98,8 +132,7 @@ function App() {
 
   const swap = () => updateTrip({ from: trip.to, to: trip.from });
 
-  const toggleAtSiam = () => {
-    setAtSiam(!atSiam);
+  const changeOrigin = () =>
     setTrip(
       atSiam
         ? { ...trip, from: null }
@@ -108,6 +141,38 @@ function App() {
             to: trip.to?.code === SIAM ? null : trip.to,
           }
     );
+
+  const launchSpaceship = () => {
+    const root = rootRef.current!;
+    const title = root.querySelector(".hero-title")!.getBoundingClientRect();
+    const titleY = title.top + window.scrollY + title.height / 2;
+    root.style.setProperty("--launch", `${window.innerHeight - titleY}px`);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    shakeScreen(root.children);
+
+    spaceshipSeen.current = true;
+    setTitleEffect("spaceship");
+    setUnderAttack(true);
+    setOpen(false);
+    setTimeout(() => {
+      setUnderAttack(false);
+      setAtSiam(!atSiam);
+      changeOrigin();
+    }, WHITEOUT_MS);
+  };
+
+  const toggleAtSiam = () => {
+    if (
+      switchCount.current >= SWITCHES_BEFORE_SURPRISE &&
+      !spaceshipSeen.current &&
+      Math.random() < SPACESHIP_CHANCE &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      launchSpaceship();
+      return;
+    }
+    switchView();
+    changeOrigin();
   };
 
   const selectStation = (station: Station) => {
@@ -128,7 +193,7 @@ function App() {
   };
 
   return (
-    <div className="app-root">
+    <div className="app-root" ref={rootRef} inert={underAttack}>
       <header className="app-header">
         <div
           className="language-toggle"
@@ -157,6 +222,7 @@ function App() {
             <button
               type="button"
               className="title-button"
+              data-effect={titleEffect}
               onClick={toggleAtSiam}
             >
               <span className="title-flip" data-flipped={!atSiam}>
@@ -164,6 +230,7 @@ function App() {
                 <span aria-hidden={atSiam}>{t(UI_TEXT.titleAnywhere)}</span>
               </span>
             </button>
+            {titleEffect === "spaceship" && <Spaceship />}
           </h1>
           <p className="hero-subtitle">{t(UI_TEXT.subtitle)}</p>
         </div>
@@ -268,6 +335,8 @@ function App() {
           {t(UI_TEXT.siteAuthor)}
         </a>
       </footer>
+
+      {titleEffect === "spaceship" && <div className="whiteout" />}
 
       <StationDrawer
         open={open}
