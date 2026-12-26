@@ -162,7 +162,9 @@
     /* Falls in front of the inputs. */
     position: relative;
     z-index: 1;
-    animation: 900ms both;
+    /* Not the shorthand: without a name, the build shortens it to "none". */
+    animation-duration: 900ms;
+    animation-fill-mode: both;
   }
 
   .title-button:not([data-effect="flip"]) .title-flip {

@@ -85,6 +85,8 @@ function App() {
     from: atSiam ? getStation(SIAM) : null,
     to: null,
   });
+  /** What the origin input keeps showing while it slides away. */
+  const [hiddenFrom, setHiddenFrom] = useState<Station | null>(null);
   const [field, setField] = useState<TripField>("to");
   const [open, setOpen] = useState(false);
   const [session, setSession] = useState(0);
@@ -132,7 +134,8 @@ function App() {
 
   const swap = () => updateTrip({ from: trip.to, to: trip.from });
 
-  const changeOrigin = () =>
+  const changeOrigin = () => {
+    setHiddenFrom(trip.from);
     setTrip(
       atSiam
         ? { ...trip, from: null }
@@ -141,6 +144,7 @@ function App() {
             to: trip.to?.code === SIAM ? null : trip.to,
           }
     );
+  };
 
   const launchSpaceship = () => {
     const root = rootRef.current!;
@@ -238,7 +242,8 @@ function App() {
         <div className="trip-form" ref={fieldsRef}>
           <div className="trip-fields">
             {FIELDS.map((name) => {
-              const station = trip[name];
+              const station =
+                name === "from" && atSiam ? hiddenFrom : trip[name];
               return (
                 <div
                   key={name}
