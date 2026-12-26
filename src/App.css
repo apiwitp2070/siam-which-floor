@@ -1,6 +1,7 @@
 :root {
   --ink: #061d13;
   --ink-soft: #48584f;
+  --mode-change: 450ms cubic-bezier(0.22, 1, 0.36, 1);
   --placeholder: #84918b;
   --teal: #007874;
   --hairline: rgba(0, 74, 53, 0.18);
@@ -59,7 +60,13 @@
   width: 100%;
   max-width: 520px;
   margin: 0 auto;
-  padding-top: max(4.25rem, 9dvh);
+  padding-top: max(4.25rem, 11dvh);
+  transition: padding-top var(--mode-change);
+}
+
+/* One input needs less room, so everything sits nearer the middle. */
+.main-wrapper[data-at-siam="true"] {
+  padding-top: calc(max(4.25rem, 11dvh) + 3rem);
 }
 
 .language-toggle {
@@ -111,14 +118,44 @@
 
 .hero-title {
   margin: 0;
-  font-size: 3rem;
+  font-size: 3.5rem;
   font-weight: 700;
   color: #77b72a;
 }
 
+.title-button {
+  display: block;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  perspective: 25rem;
+}
+
+.title-flip {
+  display: grid;
+  justify-items: center;
+  transform-style: preserve-3d;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.title-flip > span {
+  grid-area: 1 / 1;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.title-flip[data-flipped="true"],
+.title-flip > span:last-child {
+  transform: rotateX(180deg);
+}
+
 .hero-subtitle {
   margin: 0;
-  font-size: 2rem;
+  font-size: 2.4rem;
   font-weight: 700;
   color: var(--teal);
 }
@@ -127,14 +164,40 @@
   display: grid;
   gap: 0.75rem;
   margin-top: 2.25rem;
+  transition: padding-top var(--mode-change);
+}
+
+/* Added to the margin, so it applies at every screen height. */
+.main-wrapper[data-at-siam="true"] .trip-form {
+  padding-top: 1.25rem;
 }
 
 .trip-field {
   position: relative;
 }
 
-.trip-field + .trip-field {
-  margin-top: 0.5rem;
+/* Collapses to nothing while the trip starts at Siam. */
+.trip-field.is-from {
+  display: grid;
+  grid-template-rows: 1fr;
+  /* Room for focus rings, which the clipping would cut off. */
+  margin: 0 -0.25rem;
+  transition: grid-template-rows var(--mode-change), opacity var(--mode-change);
+}
+
+.trip-field.is-from .trip-field-content {
+  min-height: 0;
+  padding: 0 0.25rem;
+  overflow: hidden;
+}
+
+.trip-field.is-from .station-field-wrapper {
+  margin-bottom: 1.25rem;
+}
+
+.trip-field.is-from[inert] {
+  grid-template-rows: 0fr;
+  opacity: 0;
 }
 
 /* Sits between the inputs, in line with their clear buttons. */
@@ -152,7 +215,11 @@
   background: none;
   color: var(--teal);
   cursor: pointer;
-  transition: background 150ms ease;
+  transition: background 150ms ease, opacity var(--mode-change);
+}
+
+.swap-button[inert] {
+  opacity: 0;
 }
 
 .line-icon {
@@ -222,58 +289,25 @@
   text-align: center;
 }
 
-.trip-actions {
-  display: flex;
-  gap: 0.6rem;
-  margin-top: 0.25rem;
-}
-
-.search-button {
-  flex: 1;
-  min-height: 3.25rem;
+.mode-button {
+  justify-self: center;
+  min-height: 2.75rem;
+  padding: 0 1rem;
   border: none;
-  border-radius: 0.95rem;
-  background: var(--teal);
-  color: white;
-  font-size: 1.05rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 150ms ease, color 150ms ease;
-}
-
-.search-button[aria-disabled="true"] {
-  background: #e4ecea;
-  color: var(--ink-soft);
-  cursor: not-allowed;
-}
-
-.save-button {
-  display: grid;
-  place-items: center;
-  width: 3.25rem;
-  padding: 0;
-  border: 1px solid var(--hairline);
-  border-radius: 0.95rem;
-  background: white;
+  border-radius: 999px;
+  background: none;
   color: var(--teal);
+  font-size: 1rem;
+  font-weight: 500;
   cursor: pointer;
   transition: background 150ms ease;
-}
-
-.save-button[aria-disabled="true"] {
-  color: #b9c7c1;
-  cursor: not-allowed;
-}
-
-.save-button[aria-pressed="true"] .line-icon {
-  fill: currentColor;
 }
 
 /* One row that scrolls to the screen edges, so results stay in place. */
 .favorite-list {
   display: flex;
   gap: 0.5rem;
-  margin: 1.25rem -1.25rem 0;
+  margin: 0.25rem -1.25rem 0;
   padding: 0 1.25rem;
   overflow-x: auto;
   list-style: none;
@@ -281,23 +315,42 @@
 }
 
 .favorite-pill {
+  flex-shrink: 0;
+  display: flex;
+  border: 1px solid rgba(0, 74, 53, 0.28);
+  border-radius: 999px;
+  overflow: hidden;
+  transition: border-color 150ms ease;
+}
+
+.favorite-pill[data-current="true"] {
+  border-color: var(--teal);
+}
+
+.favorite-select,
+.favorite-remove {
   display: flex;
   align-items: center;
   gap: 0.5rem;
   min-height: 2.5rem;
-  padding: 0.25rem 0.9rem;
-  border: 1px solid rgba(0, 74, 53, 0.28);
-  border-radius: 999px;
+  padding: 0.25rem 0.4rem 0.25rem 0.9rem;
+  border: none;
   background: none;
   color: var(--ink);
   font-size: 0.95rem;
   white-space: nowrap;
   cursor: pointer;
-  transition: background 150ms ease, border-color 150ms ease;
+  transition: background 150ms ease;
 }
 
-.favorite-pill[aria-pressed="true"] {
-  border-color: var(--teal);
+.favorite-remove {
+  padding: 0 0.8rem 0 0.5rem;
+}
+
+.favorite-select:focus-visible,
+.favorite-remove:focus-visible {
+  outline-offset: -3px;
+  border-radius: 999px;
 }
 
 .favorite-pill .line-icon {
@@ -322,7 +375,41 @@
 
 /* Route result: a strip map, one segment per train. */
 
+/* In line with the first station, clear of its name. */
+.save-button {
+  position: absolute;
+  top: -0.475rem;
+  right: -0.625rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  /* Deeper than the fill, which is too pale to outline a star on white. */
+  color: #dca300;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+
+.save-button .line-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.save-button[aria-pressed="true"] .line-icon {
+  fill: #fad53d;
+}
+
+.route-step:first-child .route-station {
+  padding-right: 2.25rem;
+}
+
 .route {
+  position: relative;
   margin-top: 2.25rem;
 }
 
@@ -453,8 +540,8 @@
 
 .drawer {
   --keyboard: var(--drawer-keyboard-inset, 0px);
-  /* 20.5rem is the room the title and both inputs need on the shortest screens. */
-  --resting-height: min(50dvh, 100dvh - 20.5rem);
+  /* 22.75rem is the room the title and both inputs need on short screens. */
+  --resting-height: min(46dvh, 100dvh - 22.75rem);
 
   position: relative;
   display: flex;
@@ -756,17 +843,15 @@
   }
 
   .swap-button:hover,
-  .save-button:not([aria-disabled="true"]):hover,
-  .favorite-pill:hover {
+  .save-button:hover,
+  .mode-button:hover,
+  .favorite-select:hover,
+  .favorite-remove:hover {
     background: #f3f7f5;
   }
 
   .station-option:hover {
     background-color: #f3f7f5;
-  }
-
-  .search-button:not([aria-disabled="true"]):hover {
-    background: #006a66;
   }
 
   .clear-button:hover svg {
@@ -780,14 +865,12 @@
 
 .station-field:active,
 .swap-button:active,
-.save-button:not([aria-disabled="true"]):active,
-.favorite-pill:active,
+.save-button:active,
+.mode-button:active,
+.favorite-select:active,
+.favorite-remove:active,
 .station-option:active {
   background-color: #eaf1ee;
-}
-
-.search-button:not([aria-disabled="true"]):active {
-  background: #005c59;
 }
 
 .clear-button:active svg {
@@ -805,27 +888,35 @@
   }
 
   .main-wrapper {
-    padding-top: 2.25rem;
+    padding-top: 3rem;
+  }
+
+  .main-wrapper[data-at-siam="true"] {
+    padding-top: 6rem;
   }
 
   .hero-title {
-    font-size: 2.5rem;
+    font-size: 3rem;
   }
 
   .hero-subtitle {
-    font-size: 1.8rem;
+    font-size: 2.1rem;
   }
 
   .trip-form {
-    margin-top: 1.29rem;
+    margin-top: 1.25rem;
   }
 }
 
 /* Fits both rows of lines in the shortest drawer, and keeps the title clear of
    the language switch on the narrow phones that are this short. */
-@media (max-height: 600px) {
+@media (max-height: 640px) {
   .main-wrapper {
     padding-top: 2.75rem;
+  }
+
+  .main-wrapper[data-at-siam="true"] {
+    padding-top: 5.75rem;
   }
 
   .hero-title {
@@ -837,11 +928,11 @@
   }
 
   .trip-form {
-    margin-top: 1.25rem;
+    margin-top: 0.875rem;
   }
 
   .drawer {
-    --resting-height: calc(100dvh - 20rem);
+    --resting-height: calc(100dvh - 20.5rem);
   }
 
   .line-grid .line-circle {
@@ -856,6 +947,10 @@
     transform: none;
   }
 
+  .main-wrapper,
+  .trip-form,
+  .title-flip,
+  .trip-field.is-from,
   .drawer,
   .drawer[data-ending-style] {
     transition: none;

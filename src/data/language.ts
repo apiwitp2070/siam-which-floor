@@ -2,12 +2,14 @@ import type { Floor, LocalizedText } from "../types";
 
 export const UI_TEXT = {
   title: { en: "Siam", th: "สยาม" },
+  titleAnywhere: { en: "BTS", th: "บีทีเอส" },
+  notAtSiam: { en: "Not at Siam?", th: "ไม่ได้อยู่สยาม?" },
+  atSiam: { en: "I'm at Siam", th: "ฉันอยู่ที่สยาม" },
   subtitle: { en: "Which Floor?", th: "ขึ้นฝั่งไหน ?" },
   fromLabel: { en: "Starting station", th: "สถานีต้นทาง" },
   toLabel: { en: "Destination station", th: "สถานีปลายทาง" },
   chooseFrom: { en: "Choose starting station", th: "เลือกสถานีต้นทาง" },
   chooseTo: { en: "Choose destination station", th: "เลือกสถานีปลายทาง" },
-  search: { en: "Search", th: "ค้นหา" },
   searchFrom: {
     en: "Starting station name or code",
     th: "ชื่อหรือรหัสสถานีต้นทาง",
@@ -21,6 +23,7 @@ export const UI_TEXT = {
   clearTo: { en: "Clear destination station", th: "ล้างสถานีปลายทาง" },
   swap: { en: "Swap stations", th: "สลับสถานี" },
   favorites: { en: "Saved routes", th: "เส้นทางที่บันทึกไว้" },
+  removeFavorite: { en: "Remove saved route", th: "ลบเส้นทางที่บันทึกไว้" },
   saveFavorite: { en: "Save this route", th: "บันทึกเส้นทางนี้" },
   close: { en: "Close", th: "ปิด" },
   linesLabel: { en: "Train lines", th: "สายรถไฟฟ้า" },

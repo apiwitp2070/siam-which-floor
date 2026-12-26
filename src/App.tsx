@@ -1,7 +1,6 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ALL_LOCALES,
-  type Leg,
   type Locale,
   type Station,
   type TripField,
@@ -10,7 +9,7 @@ import { useI18n } from "./i18n";
 import "./App.css";
 import { UI_TEXT } from "./data/language";
 import { SIAM, findRoute, getStation } from "./data/network";
-import { isSameTrip, useFavorites, type Favorite } from "./favorites";
+import { isSameTrip, useFavorites } from "./favorites";
 import { ClearButton } from "./components/ClearButton";
 import { FavoriteTrips } from "./components/FavoriteTrips";
 import { RouteResult } from "./components/RouteResult";
@@ -43,21 +42,46 @@ const CLEAR_LABEL = {
   to: UI_TEXT.clearTo,
 };
 
+const VIEW_KEY = "app-view";
+
+/** The first visit starts at Siam. Later ones reopen the last view used. */
+const loadAtSiam = () => {
+  try {
+    return localStorage.getItem(VIEW_KEY) !== "anywhere";
+  } catch {
+    return true;
+  }
+};
+
 function App() {
   const { locale, toggleLocale, t } = useI18n();
-  const [trip, setTrip] = useState<Trip>({ from: getStation(SIAM), to: null });
+  /** Hides the origin input, which then stays Siam. */
+  const [atSiam, setAtSiam] = useState(loadAtSiam);
+  const [trip, setTrip] = useState<Trip>({
+    from: atSiam ? getStation(SIAM) : null,
+    to: null,
+  });
   const [field, setField] = useState<TripField>("to");
   const [open, setOpen] = useState(false);
   const [session, setSession] = useState(0);
-  const [result, setResult] = useState<{
-    from: Station;
-    to: Station;
-    legs: Leg[];
-  } | null>(null);
   const { favorites, toggleFavorite } = useFavorites();
+  const complete =
+    trip.from && trip.to ? { from: trip.from, to: trip.to } : null;
   const isSaved = favorites.some((favorite) => isSameTrip(favorite, trip));
   const fieldsRef = useRef<HTMLDivElement>(null);
-  const searchRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(VIEW_KEY, atSiam ? "siam" : "anywhere");
+    } catch {
+      // ignore
+    }
+  }, [atSiam]);
+
+  const updateTrip = (next: Trip) => {
+    setTrip(next);
+    if (next.from?.code !== SIAM) setAtSiam(false);
+  };
 
   const openField = (next: TripField) => {
     setField(next);
@@ -68,42 +92,30 @@ function App() {
   };
 
   const getFinalFocus = () =>
-    trip.from && trip.to
-      ? searchRef.current
-      : fieldsRef.current!.querySelector<HTMLElement>(`[data-field="${field}"]`);
+    fieldsRef.current!.querySelector<HTMLElement>(`[data-field="${field}"]`);
 
-  const search = ({ from, to }: Trip) => {
-    if (from && to) {
-      setResult({ from, to, legs: findRoute(from.code, to.code) });
-    }
+  const clearField = (name: TripField) => updateTrip({ ...trip, [name]: null });
+
+  const swap = () => updateTrip({ from: trip.to, to: trip.from });
+
+  const toggleAtSiam = () => {
+    setAtSiam(!atSiam);
+    setTrip(
+      atSiam
+        ? { ...trip, from: null }
+        : {
+            from: getStation(SIAM),
+            to: trip.to?.code === SIAM ? null : trip.to,
+          }
+    );
   };
 
-  const clearField = (name: TripField) => {
-    setTrip({ ...trip, [name]: null });
-    setResult(null);
-  };
-
-  const swap = () => {
-    const next = { from: trip.to, to: trip.from };
-    setTrip(next);
-    if (result) search(next);
-  };
-
-  const saveTrip = ({ from, to }: Trip) => {
-    if (from && to) toggleFavorite({ from, to });
-  };
-
-  const openFavorite = (favorite: Favorite) => {
-    setTrip(favorite);
-    search(favorite);
-  };
-
-  const selectStation = (station: Station, viaEnter: boolean) => {
+  const selectStation = (station: Station) => {
     const other: TripField = field === "from" ? "to" : "from";
     const next: Trip = { ...trip, [field]: station };
     // Choosing the other input's station swaps them instead of being refused.
     if (trip[other]?.code === station.code) next[other] = trip[field];
-    setTrip(next);
+    updateTrip(next);
 
     const empty = FIELDS.find((f) => !next[f]);
     if (empty) {
@@ -113,7 +125,6 @@ function App() {
     }
 
     setOpen(false);
-    if (viaEnter) search(next);
   };
 
   return (
@@ -140,103 +151,115 @@ function App() {
         </div>
       </header>
 
-      <main className="main-wrapper">
+      <main className="main-wrapper" data-at-siam={atSiam}>
         <div className="hero-title-wrapper">
-          <h1 className="hero-title">{t(UI_TEXT.title)}</h1>
+          <h1 className="hero-title">
+            <button
+              type="button"
+              className="title-button"
+              onClick={toggleAtSiam}
+            >
+              <span className="title-flip" data-flipped={!atSiam}>
+                <span aria-hidden={!atSiam}>{t(UI_TEXT.title)}</span>
+                <span aria-hidden={atSiam}>{t(UI_TEXT.titleAnywhere)}</span>
+              </span>
+            </button>
+          </h1>
           <p className="hero-subtitle">{t(UI_TEXT.subtitle)}</p>
         </div>
 
         <div className="trip-form" ref={fieldsRef}>
-          {FIELDS.map((name) => {
-            const station = trip[name];
-            return (
-              <div key={name} className="trip-field">
-                <span className="field-label" id={`${name}-label`}>
-                  {t(FIELD_LABEL[name])}
-                </span>
-                {name === "to" && (
-                  <button
-                    type="button"
-                    className="swap-button"
-                    aria-label={t(UI_TEXT.swap)}
-                    onClick={swap}
-                  >
-                    <svg
-                      className="line-icon"
-                      viewBox="0 0 24 24"
-                      aria-hidden="true"
-                    >
-                      <path d="M4 8h16m-4-4 4 4-4 4M20 16H4m4-4-4 4 4 4" />
-                    </svg>
-                  </button>
-                )}
-                <div className="station-field-wrapper">
-                  <button
-                    type="button"
-                    id={`${name}-field`}
-                    className={`station-field${
-                      open && field === name ? " is-active" : ""
-                    }`}
-                    data-field={name}
-                    aria-labelledby={`${name}-label ${name}-field`}
-                    aria-haspopup="dialog"
-                    aria-expanded={open && field === name}
-                    onClick={() => openField(name)}
-                  >
-                    {station ? (
-                      <>
-                        {t(station.name)} <StationCode station={station} />
-                      </>
-                    ) : (
-                      <span className="field-placeholder">
-                        {t(PLACEHOLDER[name])}
-                      </span>
+          <div className="trip-fields">
+            {FIELDS.map((name) => {
+              const station = trip[name];
+              return (
+                <div
+                  key={name}
+                  className={`trip-field is-${name}`}
+                  inert={name === "from" && atSiam}
+                >
+                  <div className="trip-field-content">
+                    <span className="field-label" id={`${name}-label`}>
+                      {t(FIELD_LABEL[name])}
+                    </span>
+                    {name === "to" && (
+                      <button
+                        type="button"
+                        className="swap-button"
+                        inert={atSiam}
+                        aria-label={t(UI_TEXT.swap)}
+                        onClick={swap}
+                      >
+                        <svg
+                          className="line-icon"
+                          viewBox="0 0 24 24"
+                          aria-hidden="true"
+                        >
+                          <path d="M4 8h16m-4-4 4 4-4 4M20 16H4m4-4-4 4 4 4" />
+                        </svg>
+                      </button>
                     )}
-                  </button>
-                  {station && (
-                    <ClearButton
-                      label={t(CLEAR_LABEL[name])}
-                      onClick={() => clearField(name)}
-                    />
-                  )}
+                    <div className="station-field-wrapper">
+                      <button
+                        type="button"
+                        id={`${name}-field`}
+                        className={`station-field${
+                          open && field === name ? " is-active" : ""
+                        }`}
+                        data-field={name}
+                        aria-labelledby={`${name}-label ${name}-field`}
+                        aria-haspopup="dialog"
+                        aria-expanded={open && field === name}
+                        onClick={() => openField(name)}
+                      >
+                        {station ? (
+                          <>
+                            {t(station.name)} <StationCode station={station} />
+                          </>
+                        ) : (
+                          <span className="field-placeholder">
+                            {t(PLACEHOLDER[name])}
+                          </span>
+                        )}
+                      </button>
+                      {station && (
+                        <ClearButton
+                          label={t(CLEAR_LABEL[name])}
+                          onClick={() => clearField(name)}
+                        />
+                      )}
+                    </div>
+                  </div>
                 </div>
-              </div>
-            );
-          })}
-          <div className="trip-actions">
-            <button
-              type="button"
-              ref={searchRef}
-              className="search-button"
-              aria-disabled={!trip.from || !trip.to}
-              onClick={() => search(trip)}
-            >
-              {t(UI_TEXT.search)}
-            </button>
-            <button
-              type="button"
-              className="save-button"
-              aria-label={t(UI_TEXT.saveFavorite)}
-              aria-pressed={isSaved}
-              aria-disabled={!trip.from || !trip.to}
-              onClick={() => saveTrip(trip)}
-            >
-              <svg className="line-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8Z" />
-              </svg>
-            </button>
+              );
+            })}
           </div>
+          <button
+            type="button"
+            className="mode-button"
+            onClick={toggleAtSiam}
+          >
+            {t(atSiam ? UI_TEXT.notAtSiam : UI_TEXT.atSiam)}
+          </button>
           {favorites.length > 0 && (
             <FavoriteTrips
               favorites={favorites}
               current={trip}
-              onSelect={openFavorite}
+              onSelect={updateTrip}
+              onRemove={toggleFavorite}
             />
           )}
         </div>
 
         <div className="result-area" aria-live="polite">
-          {result && <RouteResult {...result} />}
+          {complete && (
+            <RouteResult
+              {...complete}
+              legs={findRoute(complete.from.code, complete.to.code)}
+              isSaved={isSaved}
+              onToggleSaved={() => toggleFavorite(complete)}
+            />
+          )}
         </div>
       </main>
 

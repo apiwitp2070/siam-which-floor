@@ -8,13 +8,32 @@ interface RouteResultProps {
   from: Station;
   to: Station;
   legs: Leg[];
+  isSaved: boolean;
+  onToggleSaved: () => void;
 }
 
-export function RouteResult({ from, to, legs }: RouteResultProps) {
+export function RouteResult({
+  from,
+  to,
+  legs,
+  isSaved,
+  onToggleSaved,
+}: RouteResultProps) {
   const { t } = useI18n();
 
   return (
     <section className="route" aria-label={t(UI_TEXT.resultLabel)}>
+      <button
+        type="button"
+        className="save-button"
+        aria-label={t(UI_TEXT.saveFavorite)}
+        aria-pressed={isSaved}
+        onClick={onToggleSaved}
+      >
+        <svg className="line-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8Z" />
+        </svg>
+      </button>
       <ol className="route-steps">
         {legs.map((leg, index) => (
           <BoardingStep

@@ -30,7 +30,7 @@ interface StationDrawerProps {
   field: TripField;
   start: Station | null;
   selected: Station | null;
-  onSelect: (station: Station, viaEnter: boolean) => void;
+  onSelect: (station: Station) => void;
   onClose: () => void;
   getFinalFocus: () => HTMLElement | null;
 }
@@ -111,7 +111,7 @@ interface PickerProps {
   field: TripField;
   searchRef: React.RefObject<HTMLInputElement | null>;
   selected: Station | null;
-  onSelect: (station: Station, viaEnter: boolean) => void;
+  onSelect: (station: Station) => void;
 }
 
 function Picker({
@@ -171,7 +171,7 @@ function Picker({
         role="search"
         onSubmit={(event) => {
           event.preventDefault();
-          if (searching && stations?.[0]) onSelect(stations[0], true);
+          if (searching && stations?.[0]) onSelect(stations[0]);
         }}
       >
         <input
@@ -227,7 +227,7 @@ function Picker({
                 className="station-option"
                 aria-current={station.code === selected?.code || undefined}
                 onMouseDown={keepFocus}
-                onClick={() => onSelect(station, false)}
+                onClick={() => onSelect(station)}
               >
                 <StationCode station={station} />
                 {t(station.name)}
