@@ -87,7 +87,7 @@ function BoardingStep({ leg, at, arrivedBy }: BoardingStepProps) {
         <span className="platform-sign-code">{leg.towards.code}</span>
       </div>
       <p className="route-meta">
-        {t(UI_TEXT.nextStop)} {t(leg.next.name)} ({leg.next.code})
+        {t(UI_TEXT.nextStop)}: {t(leg.next.name)} ({leg.next.code})
       </p>
     </li>
   );

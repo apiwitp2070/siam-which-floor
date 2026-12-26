@@ -2,7 +2,7 @@
   --ink: #061d13;
   --ink-soft: #48584f;
   --mode-change: 450ms cubic-bezier(0.22, 1, 0.36, 1);
-  --placeholder: #84918b;
+  --placeholder: rgba(0, 74, 53, 0.42);
   --teal: #007874;
   --hairline: rgba(0, 74, 53, 0.18);
 }
@@ -62,13 +62,15 @@
   width: 100%;
   max-width: 520px;
   margin: 0 auto;
-  padding-top: max(4.25rem, 11dvh);
+  --top: max(4.25rem, 11dvh);
+  padding-top: var(--top);
   transition: padding-top var(--mode-change);
 }
 
-/* One input needs less room, so everything sits nearer the middle. */
+/* With the 1.25rem below, equals the hidden input's height, so the switch button
+   stays put. */
 .main-wrapper[data-at-siam="true"] {
-  padding-top: calc(max(4.25rem, 11dvh) + 3rem);
+  padding-top: calc(var(--top) + 4.97rem);
 }
 
 .language-toggle {
@@ -690,7 +692,7 @@
   background: none;
   color: var(--teal);
   font-size: 1rem;
-  font-weight: 500;
+  font-weight: 400;
   cursor: pointer;
   transition: background 150ms ease;
 }
@@ -855,7 +857,7 @@
   gap: 0.2rem 0.6rem;
   margin: 0 0 1.125rem;
   font-size: 1.2rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.5;
 }
 
@@ -1274,11 +1276,7 @@
   }
 
   .main-wrapper {
-    padding-top: 3rem;
-  }
-
-  .main-wrapper[data-at-siam="true"] {
-    padding-top: 6rem;
+    --top: 3rem;
   }
 
   .hero-title {
@@ -1298,11 +1296,7 @@
    the language switch on the narrow phones that are this short. */
 @media (max-height: 640px) {
   .main-wrapper {
-    padding-top: 2.75rem;
-  }
-
-  .main-wrapper[data-at-siam="true"] {
-    padding-top: 5.75rem;
+    --top: 2.75rem;
   }
 
   .hero-title {
