@@ -49,7 +49,7 @@ const VIEW_KEY = "app-view";
 const SWITCHES_BEFORE_SURPRISE = 10;
 const TITLE_EFFECTS = ["flip", "whirl", "train", "drop", "jelly", "lift"];
 const SPACESHIP_CHANCE = 0.05;
-/** When the screen is fully white, which hides the change of view. */
+/** When App.css has the screen fully white, which hides the change of view. */
 const WHITEOUT_MS = 5500;
 
 /** Starts just after the laser fires, then shakes harder until the whiteout. */
@@ -63,7 +63,6 @@ const shakeScreen = (parts: Iterable<Element>) => {
   for (const part of parts) part.animate(frames, WHITEOUT_MS);
 };
 
-/** The first visit starts at Siam. Later ones reopen the last view used. */
 const loadAtSiam = () => {
   try {
     return localStorage.getItem(VIEW_KEY) !== "anywhere";
@@ -74,7 +73,7 @@ const loadAtSiam = () => {
 
 function App() {
   const { locale, toggleLocale, t } = useI18n();
-  /** Hides the origin input, which then stays Siam. */
+  /** Hides the origin input and keeps the trip starting at Siam. */
   const [atSiam, setAtSiam] = useState(loadAtSiam);
   const [titleEffect, setTitleEffect] = useState("flip");
   const switchCount = useRef(0);
@@ -100,7 +99,7 @@ function App() {
     try {
       localStorage.setItem(VIEW_KEY, atSiam ? "siam" : "anywhere");
     } catch {
-      // ignore
+      // Storage is blocked or full, so nothing is saved.
     }
   }, [atSiam]);
 
@@ -182,7 +181,7 @@ function App() {
   const selectStation = (station: Station) => {
     const other: TripField = field === "from" ? "to" : "from";
     const next: Trip = { ...trip, [field]: station };
-    // Choosing the other input's station swaps them instead of being refused.
+    // Choosing the other input's station swaps the two.
     if (trip[other]?.code === station.code) next[other] = trip[field];
     updateTrip(next);
 

@@ -56,7 +56,7 @@ const CONNECTIONS = [
 const isConnected = (a: string, b: string) =>
   a === b || CONNECTIONS.some((pair) => pair.includes(a) && pair.includes(b));
 
-/** N9 and YL01 are 1.8 km apart, joined by one stop on the MRT Blue Line. */
+/** N9 and YL01 are one stop apart on the MRT Blue Line, too far to walk. */
 const MRT_STOPS: Record<string, LocalizedText> = {
   N9: { en: "Phahon Yothin", th: "พหลโยธิน" },
   YL01: { en: "Lat Phrao", th: "ลาดพร้าว" },

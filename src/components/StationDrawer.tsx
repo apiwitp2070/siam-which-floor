@@ -153,7 +153,6 @@ function Picker({
     const list = listRef.current;
     if (!list) return;
     const current = list.querySelector<HTMLElement>("[aria-current]");
-    // scrollIntoView would also scroll the page behind the drawer.
     list.scrollTop = current
       ? current.offsetTop - (list.clientHeight - current.offsetHeight) / 2
       : 0;

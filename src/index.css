@@ -32,7 +32,8 @@ a {
 
 button {
   font-family: inherit;
-  /* Replaces the browser's gray tap flash. Each button has its own press state. */
+  /* Turns off the browser's gray tap flash. Most buttons have an :active style
+     instead. */
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
   user-select: none;

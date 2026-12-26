@@ -1,9 +1,7 @@
 import type { LineId, TripField } from "../types";
 
 interface TripIconProps {
-  /** The end being chosen. The other end is faded. */
   field: TripField;
-  /** Line of the chosen start, shown once the destination is being picked. */
   startLine?: LineId;
 }
 

@@ -41,7 +41,7 @@ export function useFavorites() {
         JSON.stringify(next.map(({ from, to }) => [from.code, to.code]))
       );
     } catch {
-      // ignore
+      // Storage is blocked or full, so nothing is saved.
     }
   };
 

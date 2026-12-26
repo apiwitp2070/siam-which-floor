@@ -23,7 +23,6 @@ export interface Line {
   stations: Station[];
 }
 
-/** One train ride: board, stay on, get off. */
 export interface Leg {
   line: Line;
   board: Station;

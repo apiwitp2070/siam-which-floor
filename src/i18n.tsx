@@ -21,7 +21,7 @@ export function I18nProvider({ defaultLocale = "en", children }: I18nProviderPro
       const saved = localStorage.getItem("app-locale");
       if (saved === "en" || saved === "th") return saved;
     } catch {
-      // ignore
+      // Storage is blocked, so use the default.
     }
     return defaultLocale;
   });
@@ -30,7 +30,7 @@ export function I18nProvider({ defaultLocale = "en", children }: I18nProviderPro
     try {
       localStorage.setItem("app-locale", locale);
     } catch {
-      // ignore
+      // Storage is blocked or full, so nothing is saved.
     }
   }, [locale]);
 
