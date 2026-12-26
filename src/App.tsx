@@ -1,9 +1,21 @@
-import { useEffect, useMemo, useState } from "react";
-import { ALL_LOCALES, type StationLookup, type Locale } from "./types";
+import { useRef, useState } from "react";
+import {
+  ALL_LOCALES,
+  type Leg,
+  type Locale,
+  type Station,
+  type TripField,
+} from "./types";
 import { useI18n } from "./i18n";
 import "./App.css";
 import { UI_TEXT } from "./data/language";
-import { buildStationLookup } from "./data/siamRoutes";
+import { SIAM, findRoute, getStation } from "./data/network";
+import { isSameTrip, useFavorites, type Favorite } from "./favorites";
+import { ClearButton } from "./components/ClearButton";
+import { FavoriteTrips } from "./components/FavoriteTrips";
+import { RouteResult } from "./components/RouteResult";
+import { StationCode } from "./components/StationCode";
+import { StationDrawer } from "./components/StationDrawer";
 
 const LOCALE_LABEL: Record<Locale, string> = {
   en: "EN",
@@ -12,113 +24,97 @@ const LOCALE_LABEL: Record<Locale, string> = {
 
 const AUTHOR_SITE = "https://apiwit.me";
 
-const centerToken = ["siam", "สยาม"];
+type Trip = Record<TripField, Station | null>;
+
+const FIELDS: TripField[] = ["from", "to"];
+
+const FIELD_LABEL = {
+  from: UI_TEXT.fromLabel,
+  to: UI_TEXT.toLabel,
+};
+
+const PLACEHOLDER = {
+  from: UI_TEXT.chooseFrom,
+  to: UI_TEXT.chooseTo,
+};
+
+const CLEAR_LABEL = {
+  from: UI_TEXT.clearFrom,
+  to: UI_TEXT.clearTo,
+};
 
 function App() {
-  const [inputValue, setInputValue] = useState("");
-  const [activeQuery, setActiveQuery] = useState("");
-
   const { locale, toggleLocale, t } = useI18n();
+  const [trip, setTrip] = useState<Trip>({ from: getStation(SIAM), to: null });
+  const [field, setField] = useState<TripField>("to");
+  const [open, setOpen] = useState(false);
+  const [session, setSession] = useState(0);
+  const [result, setResult] = useState<{
+    from: Station;
+    to: Station;
+    legs: Leg[];
+  } | null>(null);
+  const { favorites, toggleFavorite } = useFavorites();
+  const isSaved = favorites.some((favorite) => isSameTrip(favorite, trip));
+  const fieldsRef = useRef<HTMLDivElement>(null);
+  const searchRef = useRef<HTMLButtonElement>(null);
 
-  const stationLookup = useMemo(() => buildStationLookup(), []);
-
-  const normalizedActiveQuery = activeQuery.trim().toLowerCase();
-
-  useEffect(() => {
-    if (!isMobileUserAgent()) {
-      document.getElementById("station-search")?.focus();
-    }
-  }, []);
-
-  const matches = useMemo(() => {
-    if (!normalizedActiveQuery) {
-      return [];
-    }
-
-    const scored: Array<StationLookup & { score: number }> = [];
-
-    for (const entry of stationLookup) {
-      const searchTargets = [
-        entry.station.name.en,
-        entry.station.name.en.replaceAll(" ", ""),
-        entry.station.name.th,
-        entry.station.code ?? "",
-        ...(entry.station.searchTokens ?? []),
-      ]
-        .map((value) => value.toLowerCase().trim())
-        .filter(Boolean);
-
-      if (searchTargets.length === 0) {
-        continue;
-      }
-
-      const exact = searchTargets.some(
-        (value) => value === normalizedActiveQuery
-      );
-      const startsWith = searchTargets.some((value) =>
-        value.startsWith(normalizedActiveQuery)
-      );
-      const includes = searchTargets.some((value) =>
-        value.includes(normalizedActiveQuery)
-      );
-
-      if (!exact && !startsWith && !includes) continue;
-
-      const score = exact ? 0 : startsWith ? 1 : 2;
-      scored.push({ ...entry, score });
-    }
-
-    return scored
-      .sort((a, b) => {
-        if (a.score !== b.score) return a.score - b.score;
-        const nameA = a.station.name[locale] ?? a.station.name.en;
-        const nameB = b.station.name[locale] ?? b.station.name.en;
-        return nameA.localeCompare(nameB, locale === "th" ? "th" : "en", {
-          sensitivity: "base",
-        });
-      })
-      .map(({ ...rest }) => rest);
-  }, [locale, normalizedActiveQuery, stationLookup]);
-
-  const showResults = normalizedActiveQuery.length > 0;
-  const hasMatches = matches.length > 0;
-
-  const handleSearch = () => {
-    const trimmed = inputValue.trim();
-    setActiveQuery(trimmed);
-
-    if (isMobileUserAgent()) {
-      document.getElementById("station-search")?.blur();
-    }
-
-    setTimeout(() => {
-      const searchBoxElement = document.getElementById("search-input-wrapper");
-
-      if (!searchBoxElement) return;
-
-      const scrollTo =
-        window.innerHeight * (window.innerWidth <= 1024 ? 0.85 : 0.8);
-
-      window.scrollTo({
-        behavior: "smooth",
-        top: scrollTo,
-      });
-    }, 10);
+  const openField = (next: TripField) => {
+    setField(next);
+    setSession((n) => n + 1);
+    setOpen(true);
+    // After a long result the inputs can be scrolled up out of view.
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const handleInputKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === "Enter") {
-      event.preventDefault();
-      handleSearch();
+  const getFinalFocus = () =>
+    trip.from && trip.to
+      ? searchRef.current
+      : fieldsRef.current!.querySelector<HTMLElement>(`[data-field="${field}"]`);
+
+  const search = ({ from, to }: Trip) => {
+    if (from && to) {
+      setResult({ from, to, legs: findRoute(from.code, to.code) });
     }
   };
 
-  const handleClear = () => {
-    setInputValue("");
-    setActiveQuery("");
+  const clearField = (name: TripField) => {
+    setTrip({ ...trip, [name]: null });
+    setResult(null);
   };
 
-  const isSearchDisabled = inputValue.trim().length === 0;
+  const swap = () => {
+    const next = { from: trip.to, to: trip.from };
+    setTrip(next);
+    if (result) search(next);
+  };
+
+  const saveTrip = ({ from, to }: Trip) => {
+    if (from && to) toggleFavorite({ from, to });
+  };
+
+  const openFavorite = (favorite: Favorite) => {
+    setTrip(favorite);
+    search(favorite);
+  };
+
+  const selectStation = (station: Station, viaEnter: boolean) => {
+    const other: TripField = field === "from" ? "to" : "from";
+    const next: Trip = { ...trip, [field]: station };
+    // Choosing the other input's station swaps them instead of being refused.
+    if (trip[other]?.code === station.code) next[other] = trip[field];
+    setTrip(next);
+
+    const empty = FIELDS.find((f) => !next[f]);
+    if (empty) {
+      setField(empty);
+      setSession((n) => n + 1);
+      return;
+    }
+
+    setOpen(false);
+    if (viaEnter) search(next);
+  };
 
   return (
     <div className="app-root">
@@ -144,164 +140,124 @@ function App() {
         </div>
       </header>
 
-      <section
-        id="main-wrapper"
-        className="main-wrapper"
-        aria-labelledby="hero-title"
-      >
+      <main className="main-wrapper">
         <div className="hero-title-wrapper">
-          <h1 id="hero-title" className="hero-title">
-            {t(UI_TEXT.title)}
-          </h1>
-          <h2 className="hero-subtitle">{t(UI_TEXT.subtitle)}</h2>
+          <h1 className="hero-title">{t(UI_TEXT.title)}</h1>
+          <p className="hero-subtitle">{t(UI_TEXT.subtitle)}</p>
         </div>
 
-        <div className="search-block-wrapper">
-          <div
-            className="search-block"
-            aria-label={t(UI_TEXT.destinationLabel)}
-          >
-            <label className="search-label" htmlFor="station-search">
-              {t(UI_TEXT.destinationLabel)}
-            </label>
-            <div id="search-input-wrapper" className="search-input-wrapper">
-              <input
-                id="station-search"
-                className="search-input"
-                autoComplete="off"
-                placeholder={t(UI_TEXT.searchPlaceholder)}
-                value={inputValue}
-                onChange={(event) => setInputValue(event.target.value)}
-                onKeyDown={handleInputKeyDown}
-              />
-              <div className="search-input-button-wrapper">
-                {inputValue && (
-                  <>
-                    <button
-                      type="button"
-                      className="clear-button"
-                      onClick={handleClear}
-                      aria-label={t(UI_TEXT.clearSearch)}
+        <div className="trip-form" ref={fieldsRef}>
+          {FIELDS.map((name) => {
+            const station = trip[name];
+            return (
+              <div key={name} className="trip-field">
+                <span className="field-label" id={`${name}-label`}>
+                  {t(FIELD_LABEL[name])}
+                </span>
+                {name === "to" && (
+                  <button
+                    type="button"
+                    className="swap-button"
+                    aria-label={t(UI_TEXT.swap)}
+                    onClick={swap}
+                  >
+                    <svg
+                      className="line-icon"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
                     >
-                      ✕
-                    </button>
-                    <button
-                      type="button"
-                      className="clear-button search-button"
-                      onClick={handleSearch}
-                      disabled={isSearchDisabled}
-                    >
-                      {t(UI_TEXT.search)}
-                    </button>
-                  </>
+                      <path d="M4 8h16m-4-4 4 4-4 4M20 16H4m4-4-4 4 4 4" />
+                    </svg>
+                  </button>
                 )}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {showResults && (
-          <main className="results-section" aria-live="polite">
-            {hasMatches ? (
-              <div className="results-list">
-                {matches.map((match) => (
-                  <StationCard
-                    key={`${match.route.id}-${
-                      match.station.code ?? match.station.name.en
+                <div className="station-field-wrapper">
+                  <button
+                    type="button"
+                    id={`${name}-field`}
+                    className={`station-field${
+                      open && field === name ? " is-active" : ""
                     }`}
-                    match={match}
-                  />
-                ))}
-              </div>
-            ) : (
-              <div className="empty-state" role="status">
-                <h2>
-                  {t(
-                    centerToken.includes(activeQuery)
-                      ? UI_TEXT.youAreHere
-                      : UI_TEXT.noResultsTitle
+                    data-field={name}
+                    aria-labelledby={`${name}-label ${name}-field`}
+                    aria-haspopup="dialog"
+                    aria-expanded={open && field === name}
+                    onClick={() => openField(name)}
+                  >
+                    {station ? (
+                      <>
+                        {t(station.name)} <StationCode station={station} />
+                      </>
+                    ) : (
+                      <span className="field-placeholder">
+                        {t(PLACEHOLDER[name])}
+                      </span>
+                    )}
+                  </button>
+                  {station && (
+                    <ClearButton
+                      label={t(CLEAR_LABEL[name])}
+                      onClick={() => clearField(name)}
+                    />
                   )}
-                </h2>
-                {!centerToken.includes(activeQuery) && (
-                  <p>{t(UI_TEXT.noResultsPrefix)}</p>
-                )}
+                </div>
               </div>
-            )}
-          </main>
-        )}
-      </section>
+            );
+          })}
+          <div className="trip-actions">
+            <button
+              type="button"
+              ref={searchRef}
+              className="search-button"
+              aria-disabled={!trip.from || !trip.to}
+              onClick={() => search(trip)}
+            >
+              {t(UI_TEXT.search)}
+            </button>
+            <button
+              type="button"
+              className="save-button"
+              aria-label={t(UI_TEXT.saveFavorite)}
+              aria-pressed={isSaved}
+              aria-disabled={!trip.from || !trip.to}
+              onClick={() => saveTrip(trip)}
+            >
+              <svg className="line-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8Z" />
+              </svg>
+            </button>
+          </div>
+          {favorites.length > 0 && (
+            <FavoriteTrips
+              favorites={favorites}
+              current={trip}
+              onSelect={openFavorite}
+            />
+          )}
+        </div>
+
+        <div className="result-area" aria-live="polite">
+          {result && <RouteResult {...result} />}
+        </div>
+      </main>
 
       <footer className="app-footer">
         <a href={AUTHOR_SITE} target="_blank" rel="noopener noreferrer">
           {t(UI_TEXT.siteAuthor)}
         </a>
       </footer>
+
+      <StationDrawer
+        open={open}
+        session={session}
+        field={field}
+        start={trip.from}
+        selected={trip[field]}
+        onSelect={selectStation}
+        onClose={() => setOpen(false)}
+        getFinalFocus={getFinalFocus}
+      />
     </div>
   );
 }
 
-interface StationCardProps {
-  match: StationLookup;
-}
-
-function StationCard({ match }: StationCardProps) {
-  const { line, route, station } = match;
-  const { t } = useI18n();
-
-  return (
-    <article className="station-card">
-      <div className="station-card-header">
-        <span className="line-chip" style={{ backgroundColor: line.color }}>
-          {t(line.name)}
-        </span>
-        <h2>{t(station.name)}</h2>
-        {station.code && <span className="station-code">{station.code}</span>}
-      </div>
-
-      <div>
-        <p>{t(UI_TEXT.lookoutFor)}</p>
-        <dl className="station-details">
-          <div>
-            <dt>{t(UI_TEXT.levelLabel)}</dt>
-            <dd>{t(route.floorLabel)}</dd>
-          </div>
-          <div>
-            <dt>{t(UI_TEXT.nextStopLabel)}</dt>
-            <dd>
-              {t(route.nextStation.name)}{" "}
-              {route.nextStation.code && (
-                <span className="meta-code">{route.nextStation.code}</span>
-              )}
-            </dd>
-          </div>
-          <div>
-            <dt>{t(UI_TEXT.terminalLabel)}</dt>
-            <dd>
-              {t(route.terminalStation.name)}{" "}
-              {route.terminalStation.code && (
-                <span className="meta-code">{route.terminalStation.code}</span>
-              )}
-            </dd>
-          </div>
-        </dl>
-        {route.remark && (
-          <div className="station-details">
-            <div>
-              <dt>{t(UI_TEXT.remarkLabel)}</dt>
-              <span>{t(route.remark)}</span>
-            </div>
-          </div>
-        )}
-      </div>
-    </article>
-  );
-}
-
 export default App;
-
-function isMobileUserAgent() {
-  const userAgent = navigator.userAgent;
-  return /android|webos|iphone|ipad|ipod|blackberry|iemobile|opera mini/i.test(
-    userAgent
-  );
-}

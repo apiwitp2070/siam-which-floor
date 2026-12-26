@@ -1,725 +1,151 @@
-{
-  "sukhumvit": {
-    "northbound": [
-      {
-        "name": {
-          "en": "Ratchathewi",
-          "th": "ราชเทวี"
-        },
-        "code": "N1",
-        "tokens": ["ราชเทวี"]
-      },
-      {
-        "name": {
-          "en": "Phaya Thai",
-          "th": "พญาไท"
-        },
-        "code": "N2",
-        "tokens": ["พญาไท"]
-      },
-      {
-        "name": {
-          "en": "Victory Monument",
-          "th": "อนุสาวรีย์ชัยสมรภูมิ"
-        },
-        "code": "N3",
-        "tokens": ["อนุสาวรีย์ชัยสมรภูมิ", "อนุสาวรีย์ชัย"]
-      },
-      {
-        "name": {
-          "en": "Sanam Pao",
-          "th": "สนามเป้า"
-        },
-        "code": "N4",
-        "tokens": ["สนามเป้า"]
-      },
-      {
-        "name": {
-          "en": "Ari",
-          "th": "อารีย์"
-        },
-        "code": "N5",
-        "tokens": ["อารีย์"]
-      },
-      {
-        "name": {
-          "en": "Sena Ruam",
-          "th": "เสนาร่วม"
-        },
-        "code": "N6",
-        "tokens": ["เสนาร่วม"]
-      },
-      {
-        "name": {
-          "en": "Saphan Khwai",
-          "th": "สะพานควาย"
-        },
-        "code": "N7",
-        "tokens": ["สะพานควาย"]
-      },
-      {
-        "name": {
-          "en": "Mo Chit",
-          "th": "หมอชิต"
-        },
-        "code": "N8",
-        "tokens": ["Mo Chid", "หมอชิต"]
-      },
-      {
-        "name": {
-          "en": "Ha Yaek Lat Phrao",
-          "th": "ห้าแยกลาดพร้าว"
-        },
-        "code": "N9",
-        "tokens": ["ห้าแยกลาดพร้าว"]
-      },
-      {
-        "name": {
-          "en": "Phahon Yothin 24",
-          "th": "พหลโยธิน 24"
-        },
-        "code": "N10",
-        "tokens": ["พหลโยธิน 24"]
-      },
-      {
-        "name": {
-          "en": "Ratchayothin",
-          "th": "รัชโยธิน"
-        },
-        "code": "N11",
-        "tokens": ["รัชโยธิน"]
-      },
-      {
-        "name": {
-          "en": "Sena Nikhom",
-          "th": "เสนานิคม"
-        },
-        "code": "N12",
-        "tokens": ["เสนานิคม"]
-      },
-      {
-        "name": {
-          "en": "Kasetsart University",
-          "th": "มหาวิทยาลัยเกษตรศาสตร์"
-        },
-        "code": "N13",
-        "tokens": ["Kaset", "มหาวิทยาลัยเกษตรศาสตร์", "เกษตรศาสตร์", "เกษตร"]
-      },
-      {
-        "name": {
-          "en": "Royal Forest Department",
-          "th": "กรมป่าไม้"
-        },
-        "code": "N14",
-        "tokens": ["กรมป่าไม้"]
-      },
-      {
-        "name": {
-          "en": "Bang Bua",
-          "th": "บางบัว"
-        },
-        "code": "N15",
-        "tokens": ["บางบัว"]
-      },
-      {
-        "name": {
-          "en": "11th Infantry Regiment",
-          "th": "กรมทหารราบที่ 11"
-        },
-        "code": "N16",
-        "tokens": ["กรมทหารราบที่ 11"]
-      },
-      {
-        "name": {
-          "en": "Wat Phra Sri Mahathat",
-          "th": "วัดพระศรีมหาธาตุ"
-        },
-        "code": "N17",
-        "tokens": ["วัดพระศรีมหาธาตุ"]
-      },
-      {
-        "name": {
-          "en": "Phahon Yothin 59",
-          "th": "พหลโยธิน 59"
-        },
-        "code": "N18",
-        "tokens": ["พหลโยธิน 59"]
-      },
-      {
-        "name": {
-          "en": "Sai Yud",
-          "th": "สายหยุด"
-        },
-        "code": "N19",
-        "tokens": ["สายหยุด"]
-      },
-      {
-        "name": {
-          "en": "Saphan Mai",
-          "th": "สะพานใหม่"
-        },
-        "code": "N20",
-        "tokens": ["สะพานใหม่"]
-      },
-      {
-        "name": {
-          "en": "Bhumibol Adulyadej Hospital",
-          "th": "โรงพยาบาลภูมิพลอดุลยเดช"
-        },
-        "code": "N21",
-        "tokens": ["Bhumibol Hospital", "โรงพยาบาลภูมิพลอดุลยเดช", "รพ.ภูมิพล"]
-      },
-      {
-        "name": {
-          "en": "Royal Thai Air Force Museum",
-          "th": "พิพิธภัณฑ์กองทัพอากาศ"
-        },
-        "code": "N22",
-        "tokens": ["พิพิธภัณฑ์กองทัพอากาศ"]
-      },
-      {
-        "name": {
-          "en": "Yaek Kor Por Aor",
-          "th": "แยก คปอ."
-        },
-        "code": "N23",
-        "tokens": ["แยกคปอ", "คปอ"]
-      },
-      {
-        "name": {
-          "en": "Khu Khot",
-          "th": "คูคต"
-        },
-        "code": "N24",
-        "tokens": ["คูคต"]
-      }
-    ],
-    "eastbound": [
-      {
-        "name": {
-          "en": "Chit Lom",
-          "th": "ชิดลม"
-        },
-        "code": "E1",
-        "tokens": ["Chitlom", "ชิดลม"]
-      },
-      {
-        "name": {
-          "en": "Phloen Chit",
-          "th": "เพลินจิต"
-        },
-        "code": "E2",
-        "tokens": ["เพลินจิต"]
-      },
-      {
-        "name": {
-          "en": "Nana",
-          "th": "นานา"
-        },
-        "code": "E3",
-        "tokens": ["นานา"]
-      },
-      {
-        "name": {
-          "en": "Asok",
-          "th": "อโศก"
-        },
-        "code": "E4",
-        "tokens": ["อโศก"]
-      },
-      {
-        "name": {
-          "en": "Phrom Phong",
-          "th": "พร้อมพงษ์"
-        },
-        "code": "E5",
-        "tokens": ["พร้อมพงษ์"]
-      },
-      {
-        "name": {
-          "en": "Thong Lo",
-          "th": "ทองหล่อ"
-        },
-        "code": "E6",
-        "tokens": ["Thonglor", "ทองหล่อ"]
-      },
-      {
-        "name": {
-          "en": "Ekkamai",
-          "th": "เอกมัย"
-        },
-        "code": "E7",
-        "tokens": ["Ekkamai", "เอกมัย"]
-      },
-      {
-        "name": {
-          "en": "Phra Khanong",
-          "th": "พระโขนง"
-        },
-        "code": "E8",
-        "tokens": ["พระโขนง"]
-      },
-      {
-        "name": {
-          "en": "On Nut",
-          "th": "อ่อนนุช"
-        },
-        "code": "E9",
-        "tokens": ["อ่อนนุช"]
-      },
-      {
-        "name": {
-          "en": "Bang Chak",
-          "th": "บางจาก"
-        },
-        "code": "E10",
-        "tokens": ["บางจาก"]
-      },
-      {
-        "name": {
-          "en": "Punnawithi",
-          "th": "ปุณณวิถี"
-        },
-        "code": "E11",
-        "tokens": ["ปุณณวิถี"]
-      },
-      {
-        "name": {
-          "en": "Udom Suk",
-          "th": "อุดมสุข"
-        },
-        "code": "E12",
-        "tokens": ["อุดมสุข"]
-      },
-      {
-        "name": {
-          "en": "Bang Na",
-          "th": "บางนา"
-        },
-        "code": "E13",
-        "tokens": ["บางนา"]
-      },
-      {
-        "name": {
-          "en": "Bearing",
-          "th": "แบริ่ง"
-        },
-        "code": "E14",
-        "tokens": ["แบริ่ง"]
-      },
-      {
-        "name": {
-          "en": "Samrong",
-          "th": "สำโรง"
-        },
-        "code": "E15",
-        "tokens": ["สำโรง"]
-      },
-      {
-        "name": {
-          "en": "Pu Chao",
-          "th": "ปู่เจ้า"
-        },
-        "code": "E16",
-        "tokens": ["ปู่เจ้า"]
-      },
-      {
-        "name": {
-          "en": "Chang Erawan",
-          "th": "ช้างเอราวัณ"
-        },
-        "code": "E17",
-        "tokens": ["ช้างเอราวัณ"]
-      },
-      {
-        "name": {
-          "en": "Royal Thai Naval Academy",
-          "th": "โรงเรียนนายเรือ"
-        },
-        "code": "E18",
-        "tokens": ["โรงเรียนนายเรือ"]
-      },
-      {
-        "name": {
-          "en": "Pak Nam",
-          "th": "ปากน้ำ"
-        },
-        "code": "E19",
-        "tokens": ["ปากน้ำ"]
-      },
-      {
-        "name": {
-          "en": "Srinagarindra",
-          "th": "ศรีนครินทร์"
-        },
-        "code": "E20",
-        "tokens": ["ศรีนครินทร์"]
-      },
-      {
-        "name": {
-          "en": "Phraek Sa",
-          "th": "แพรกษา"
-        },
-        "code": "E21",
-        "tokens": ["แพรกษา"]
-      },
-      {
-        "name": {
-          "en": "Sai Luat",
-          "th": "สายลวด"
-        },
-        "code": "E22",
-        "tokens": ["สายลวด"]
-      },
-      {
-        "name": {
-          "en": "Kheha",
-          "th": "เคหะ"
-        },
-        "code": "E23",
-        "tokens": ["เคหะ"]
-      }
+[
+  {
+    "id": "sukhumvit",
+    "name": {"en": "Sukhumvit Line", "th": "สายสุขุมวิท"},
+    "stations": [
+      {"code": "N24", "name": {"en": "Khu Khot", "th": "คูคต"}},
+      {"code": "N23", "name": {"en": "Yaek Kor Por Aor", "th": "แยก คปอ."}},
+      {"code": "N22", "name": {"en": "Royal Thai Air Force Museum", "th": "พิพิธภัณฑ์กองทัพอากาศ"}},
+      {"code": "N21", "name": {"en": "Bhumibol Adulyadej Hospital", "th": "โรงพยาบาลภูมิพลอดุลยเดช"}, "tokens": ["Bhumibol Hospital", "รพ.ภูมิพล"]},
+      {"code": "N20", "name": {"en": "Saphan Mai", "th": "สะพานใหม่"}},
+      {"code": "N19", "name": {"en": "Sai Yud", "th": "สายหยุด"}},
+      {"code": "N18", "name": {"en": "Phahon Yothin 59", "th": "พหลโยธิน 59"}},
+      {"code": "N17", "name": {"en": "Wat Phra Sri Mahathat", "th": "วัดพระศรีมหาธาตุ"}},
+      {"code": "N16", "name": {"en": "11th Infantry Regiment", "th": "กรมทหารราบที่ 11"}},
+      {"code": "N15", "name": {"en": "Bang Bua", "th": "บางบัว"}},
+      {"code": "N14", "name": {"en": "Royal Forest Department", "th": "กรมป่าไม้"}},
+      {"code": "N13", "name": {"en": "Kasetsart University", "th": "มหาวิทยาลัยเกษตรศาสตร์"}},
+      {"code": "N12", "name": {"en": "Sena Nikhom", "th": "เสนานิคม"}},
+      {"code": "N11", "name": {"en": "Ratchayothin", "th": "รัชโยธิน"}},
+      {"code": "N10", "name": {"en": "Phahon Yothin 24", "th": "พหลโยธิน 24"}},
+      {"code": "N9", "name": {"en": "Ha Yaek Lat Phrao", "th": "ห้าแยกลาดพร้าว"}},
+      {"code": "N8", "name": {"en": "Mo Chit", "th": "หมอชิต"}, "tokens": ["Mo Chid"]},
+      {"code": "N7", "name": {"en": "Saphan Khwai", "th": "สะพานควาย"}},
+      {"code": "N5", "name": {"en": "Ari", "th": "อารีย์"}},
+      {"code": "N4", "name": {"en": "Sanam Pao", "th": "สนามเป้า"}},
+      {"code": "N3", "name": {"en": "Victory Monument", "th": "อนุสาวรีย์ชัยสมรภูมิ"}},
+      {"code": "N2", "name": {"en": "Phaya Thai", "th": "พญาไท"}},
+      {"code": "N1", "name": {"en": "Ratchathewi", "th": "ราชเทวี"}},
+      {"code": "CEN", "name": {"en": "Siam", "th": "สยาม"}},
+      {"code": "E1", "name": {"en": "Chit Lom", "th": "ชิดลม"}},
+      {"code": "E2", "name": {"en": "Phloen Chit", "th": "เพลินจิต"}},
+      {"code": "E3", "name": {"en": "Nana", "th": "นานา"}},
+      {"code": "E4", "name": {"en": "Asok", "th": "อโศก"}},
+      {"code": "E5", "name": {"en": "Phrom Phong", "th": "พร้อมพงษ์"}},
+      {"code": "E6", "name": {"en": "Thong Lo", "th": "ทองหล่อ"}, "tokens": ["Thonglor"]},
+      {"code": "E7", "name": {"en": "Ekkamai", "th": "เอกมัย"}},
+      {"code": "E8", "name": {"en": "Phra Khanong", "th": "พระโขนง"}},
+      {"code": "E9", "name": {"en": "On Nut", "th": "อ่อนนุช"}},
+      {"code": "E10", "name": {"en": "Bang Chak", "th": "บางจาก"}},
+      {"code": "E11", "name": {"en": "Punnawithi", "th": "ปุณณวิถี"}},
+      {"code": "E12", "name": {"en": "Udom Suk", "th": "อุดมสุข"}},
+      {"code": "E13", "name": {"en": "Bang Na", "th": "บางนา"}},
+      {"code": "E14", "name": {"en": "Bearing", "th": "แบริ่ง"}},
+      {"code": "E15", "name": {"en": "Samrong", "th": "สำโรง"}},
+      {"code": "E16", "name": {"en": "Pu Chao", "th": "ปู่เจ้า"}},
+      {"code": "E17", "name": {"en": "Chang Erawan", "th": "ช้างเอราวัณ"}},
+      {"code": "E18", "name": {"en": "Royal Thai Naval Academy", "th": "โรงเรียนนายเรือ"}},
+      {"code": "E19", "name": {"en": "Pak Nam", "th": "ปากน้ำ"}},
+      {"code": "E20", "name": {"en": "Srinagarindra", "th": "ศรีนครินทร์"}},
+      {"code": "E21", "name": {"en": "Phraek Sa", "th": "แพรกษา"}},
+      {"code": "E22", "name": {"en": "Sai Luat", "th": "สายลวด"}},
+      {"code": "E23", "name": {"en": "Kheha", "th": "เคหะฯ"}}
     ]
   },
-  "silom": {
-    "bangwa": [
-      {
-        "name": {
-          "en": "Ratchadamri",
-          "th": "ราชดำริ"
-        },
-        "code": "S1",
-        "tokens": ["ราชดำริ"]
-      },
-      {
-        "name": {
-          "en": "Sala Daeng",
-          "th": "ศาลาแดง"
-        },
-        "code": "S2",
-        "tokens": ["ศาลาแดง"]
-      },
-      {
-        "name": {
-          "en": "Chong Nonsi",
-          "th": "ช่องนนทรี"
-        },
-        "code": "S3",
-        "tokens": ["ช่องนนทรี"]
-      },
-      {
-        "name": {
-          "en": "Saint Louis",
-          "th": "เซนต์หลุยส์"
-        },
-        "code": "S4",
-        "tokens": ["เซนต์หลุยส์"]
-      },
-      {
-        "name": {
-          "en": "Surasak",
-          "th": "สุรศักดิ์"
-        },
-        "code": "S5",
-        "tokens": ["สุรศักดิ์"]
-      },
-      {
-        "name": {
-          "en": "Saphan Taksin",
-          "th": "สะพานตากสิน"
-        },
-        "code": "S6",
-        "tokens": ["สะพานตากสิน"]
-      },
-      {
-        "name": {
-          "en": "Krung Thon Buri",
-          "th": "กรุงธนบุรี"
-        },
-        "code": "S7",
-        "tokens": ["กรุงธนบุรี"]
-      },
-      {
-        "name": {
-          "en": "Wongwian Yai",
-          "th": "วงเวียนใหญ่"
-        },
-        "code": "S8",
-        "tokens": ["วงเวียนใหญ่"]
-      },
-      {
-        "name": {
-          "en": "Pho Nimit",
-          "th": "โพธิ์นิมิตร"
-        },
-        "code": "S9",
-        "tokens": ["โพธิ์นิมิตร"]
-      },
-      {
-        "name": {
-          "en": "Talat Phlu",
-          "th": "ตลาดพลู"
-        },
-        "code": "S10",
-        "tokens": ["ตลาดพลู"]
-      },
-      {
-        "name": {
-          "en": "Wutthakat",
-          "th": "วุฒากาศ"
-        },
-        "code": "S11",
-        "tokens": ["วุฒากาศ"]
-      },
-      {
-        "name": {
-          "en": "Bang Wa",
-          "th": "บางหว้า"
-        },
-        "code": "S12",
-        "tokens": ["บางหว้า"]
-      }
-    ],
-    "national_stadium": [
-      {
-        "name": {
-          "en": "National Stadium",
-          "th": "สนามกีฬาแห่งชาติ"
-        },
-        "code": "W1",
-        "tokens": ["MBK", "สนามกีฬาแห่งชาติ"]
-      }
+  {
+    "id": "silom",
+    "name": {"en": "Silom Line", "th": "สายสีลม"},
+    "stations": [
+      {"code": "W1", "name": {"en": "National Stadium", "th": "สนามกีฬาแห่งชาติ"}, "tokens": ["MBK"]},
+      {"code": "CEN", "name": {"en": "Siam", "th": "สยาม"}},
+      {"code": "S1", "name": {"en": "Ratchadamri", "th": "ราชดำริ"}},
+      {"code": "S2", "name": {"en": "Sala Daeng", "th": "ศาลาแดง"}},
+      {"code": "S3", "name": {"en": "Chong Nonsi", "th": "ช่องนนทรี"}},
+      {"code": "S4", "name": {"en": "Saint Louis", "th": "เซนต์หลุยส์"}},
+      {"code": "S5", "name": {"en": "Surasak", "th": "สุรศักดิ์"}},
+      {"code": "S6", "name": {"en": "Saphan Taksin", "th": "สะพานตากสิน"}},
+      {"code": "S7", "name": {"en": "Krung Thon Buri", "th": "กรุงธนบุรี"}},
+      {"code": "S8", "name": {"en": "Wongwian Yai", "th": "วงเวียนใหญ่"}},
+      {"code": "S9", "name": {"en": "Pho Nimit", "th": "โพธิ์นิมิตร"}},
+      {"code": "S10", "name": {"en": "Talat Phlu", "th": "ตลาดพลู"}},
+      {"code": "S11", "name": {"en": "Wutthakat", "th": "วุฒากาศ"}},
+      {"code": "S12", "name": {"en": "Bang Wa", "th": "บางหว้า"}}
     ]
   },
-  "pink": [
-    {
-      "name": { "en": "Rajabhat Phranakhon", "th": "ราชภัฏพระนคร" },
-      "code": "PK15",
-      "tokens": ["ราชภัฏพระนคร"]
-    },
-    {
-      "name": { "en": "Lak Si", "th": "หลักสี่" },
-      "code": "PK14",
-      "tokens": ["หลักสี่"]
-    },
-    {
-      "name": { "en": "National Telecom", "th": "โทรคมนาคมแห่งชาติ" },
-      "code": "PK13",
-      "tokens": ["โทรคมนาคมแห่งชาติ", "NT"]
-    },
-    {
-      "name": { "en": "Government Complex", "th": "ศูนย์ราชการ" },
-      "code": "PK12",
-      "tokens": ["ศูนย์ราชการ", "แจ้งวัฒนะ"]
-    },
-    {
-      "name": { "en": "Chaeng Watthana 14", "th": "แจ้งวัฒนะ 14" },
-      "code": "PK11",
-      "tokens": ["แจ้งวัฒนะ 14"]
-    },
-    {
-      "name": { "en": "Muang Thong Thani", "th": "เมืองทองธานี" },
-      "code": "PK10",
-      "tokens": ["เมืองทองธานี", "เมืองทอง", "Impact"]
-    },
-    {
-      "name": { "en": "Khae Rai", "th": "แคราย" },
-      "code": "PK03",
-      "tokens": ["แคราย"]
-    },
-    {
-      "name": {
-        "en": "Nonthaburi Civic Center",
-        "th": "ศูนย์ราชการนนทบุรี"
-      },
-      "code": "PK01",
-      "tokens": ["ศูนย์ราชการนนทบุรี", "Civic Center"]
-    },
-    {
-      "name": { "en": "Ram Inthra 3", "th": "รามอินทรา 3" },
-      "code": "PK17",
-      "tokens": ["รามอินทรา 3", "รามอินทรา3"]
-    },
-    {
-      "name": { "en": "Lat Pla Khao", "th": "ลาดปลาเค้า" },
-      "code": "PK18",
-      "tokens": ["ลาดปลาเค้า"]
-    },
-    {
-      "name": { "en": "Ram Inthra Km.4", "th": "รามอินทรา กม.4" },
-      "code": "PK19",
-      "tokens": ["รามอินทรา กม.4", "กม.4"]
-    },
-    {
-      "name": { "en": "Maiyalap", "th": "มัยลาภ" },
-      "code": "PK20",
-      "tokens": ["มัยลาภ"]
-    },
-    {
-      "name": { "en": "Khu Bon", "th": "คูบอน" },
-      "code": "PK23",
-      "tokens": ["คูบอน"]
-    },
-    {
-      "name": {
-        "en": "Outer Ring–Ram Inthra",
-        "th": "วงแหวนตะวันออก–รามอินทรา"
-      },
-      "code": "PK25",
-      "tokens": ["วงแหวนตะวันออก"]
-    },
-    {
-      "name": { "en": "Min Buri Market", "th": "ตลาดมีนบุรี" },
-      "code": "PK29",
-      "tokens": ["ตลาดมีนบุรี"]
-    },
-    {
-      "name": { "en": "Min Buri", "th": "มีนบุรี" },
-      "code": "PK30",
-      "tokens": ["มีนบุรี"]
-    }
-  ],
-  "yellow": {
-    "northbound": [
-      {
-        "name": { "en": "Lat Phrao", "th": "ลาดพร้าว" },
-        "code": "YL01",
-        "tokens": ["ลาดพร้าว"]
-      },
-      {
-        "name": { "en": "Phawana", "th": "ภาวนา" },
-        "code": "YL02",
-        "tokens": ["ภาวนา"]
-      },
-      {
-        "name": { "en": "Chok Chai 4", "th": "โชคชัย 4" },
-        "code": "YL03",
-        "tokens": ["โชคชัย 4", "โชคชัย4"]
-      },
-      {
-        "name": { "en": "Lat Phrao 71", "th": "ลาดพร้าว 71" },
-        "code": "YL04",
-        "tokens": ["ลาดพร้าว 71"]
-      }
-    ],
-    "middlebound": [
-      {
-        "name": { "en": "Lat Phrao 83", "th": "ลาดพร้าว 83" },
-        "code": "YL05",
-        "tokens": ["ลาดพร้าว 83"]
-      },
-      {
-        "name": { "en": "Mahat Thai", "th": "มหาดไทย" },
-        "code": "YL06",
-        "tokens": ["มหาดไทย"]
-      },
-      {
-        "name": { "en": "Lat Phrao 101", "th": "ลาดพร้าว 101" },
-        "code": "YL07",
-        "tokens": ["ลาดพร้าว 101"]
-      },
-      {
-        "name": { "en": "Bang Kapi", "th": "บางกะปิ" },
-        "code": "YL08",
-        "tokens": ["บางกะปิ"]
-      },
-      {
-        "name": { "en": "Yaek Lam Sali", "th": "แยกลำสาลี" },
-        "code": "YL09",
-        "tokens": ["แยกลำสาลี", "ลำสาลี"]
-      },
-      {
-        "name": { "en": "Si Kritha", "th": "ศรีกรีฑา" },
-        "code": "YL10",
-        "tokens": ["ศรีกรีฑา"]
-      },
-      {
-        "name": { "en": "Hua Mak", "th": "หัวหมาก" },
-        "code": "YL11",
-        "tokens": ["หัวหมาก"]
-      },
-      {
-        "name": { "en": "Kalantan", "th": "กลันตัน" },
-        "code": "YL12",
-        "tokens": ["กลันตัน"]
-      },
-      {
-        "name": { "en": "Si Nut", "th": "ศรีนุช" },
-        "code": "YL13",
-        "tokens": ["ศรีนุช"]
-      },
-      {
-        "name": { "en": "Srinagarindra 38", "th": "ศรีนครินทร์ 38" },
-        "code": "YL14",
-        "tokens": ["ศรีนครินทร์ 38"]
-      },
-      {
-        "name": { "en": "Suan Luang Rama IX", "th": "สวนหลวง ร.9" },
-        "code": "YL15",
-        "tokens": ["สวนหลวง ร.9"]
-      },
-      {
-        "name": { "en": "Si Udom", "th": "ศรีอุดม" },
-        "code": "YL16",
-        "tokens": ["ศรีอุดม"]
-      },
-      {
-        "name": { "en": "Si Iam", "th": "ศรีเอี่ยม" },
-        "code": "YL17",
-        "tokens": ["ศรีเอี่ยม"]
-      },
-      {
-        "name": { "en": "Si La Salle", "th": "ศรีลาซาล" },
-        "code": "YL18",
-        "tokens": ["ศรีลาซาล"]
-      },
-      {
-        "name": { "en": "Si Bearing", "th": "ศรีแบริ่ง" },
-        "code": "YL19",
-        "tokens": ["ศรีแบริ่ง", "แบริ่ง"]
-      },
-      {
-        "name": { "en": "Si Dan", "th": "ศรีด่าน" },
-        "code": "YL20",
-        "tokens": ["ศรีด่าน"]
-      }
-    ],
-    "eastbound": [
-      {
-        "name": { "en": "Si Thepha", "th": "ศรีเทพา" },
-        "code": "YL21",
-        "tokens": ["ศรีเทพา"]
-      },
-      {
-        "name": { "en": "Thipphawan", "th": "ทิพวัล" },
-        "code": "YL22",
-        "tokens": ["ทิพวัล"]
-      },
-      {
-        "name": { "en": "Samrong", "th": "สำโรง" },
-        "code": "YL23",
-        "tokens": ["สำโรง"]
-      }
+  {
+    "id": "gold",
+    "name": {"en": "Gold Line", "th": "สายสีทอง"},
+    "stations": [
+      {"code": "G1", "name": {"en": "Krung Thon Buri (Gold Line)", "th": "กรุงธนบุรี (Gold Line)"}},
+      {"code": "G2", "name": {"en": "Charoen Nakhon", "th": "เจริญนคร"}},
+      {"code": "G3", "name": {"en": "Khlong San", "th": "คลองสาน"}}
     ]
   },
-  "gold": [
-    {
-      "name": { "en": "Krung Thon Buri", "th": "กรุงธนบุรี" },
-      "code": "GL1",
-      "tokens": ["กรุงธนบุรี", "S7 เชื่อมสายสีทอง"]
-    },
-    {
-      "name": {
-        "en": "Charoen Nakhon",
-        "th": "เจริญนคร"
-      },
-      "code": "GL2",
-      "tokens": ["เจริญนคร", "ไอคอนสยาม", "ICONSIAM"]
-    },
-    {
-      "name": { "en": "Khlong San", "th": "คลองสาน" },
-      "code": "GL3",
-      "tokens": ["คลองสาน"]
-    }
-  ]
-}
+  {
+    "id": "yellow",
+    "name": {"en": "Yellow Line", "th": "สายสีเหลือง"},
+    "stations": [
+      {"code": "YL01", "name": {"en": "Lat Phrao", "th": "ลาดพร้าว"}},
+      {"code": "YL02", "name": {"en": "Phawana", "th": "ภาวนา"}},
+      {"code": "YL03", "name": {"en": "Chok Chai 4", "th": "โชคชัย 4"}},
+      {"code": "YL04", "name": {"en": "Lat Phrao 71", "th": "ลาดพร้าว 71"}},
+      {"code": "YL05", "name": {"en": "Lat Phrao 83", "th": "ลาดพร้าว 83"}},
+      {"code": "YL06", "name": {"en": "Mahat Thai", "th": "มหาดไทย"}},
+      {"code": "YL07", "name": {"en": "Lat Phrao 101", "th": "ลาดพร้าว 101"}},
+      {"code": "YL08", "name": {"en": "Bang Kapi", "th": "บางกะปิ"}},
+      {"code": "YL09", "name": {"en": "Yaek Lam Sali", "th": "แยกลำสาลี"}},
+      {"code": "YL10", "name": {"en": "Si Kritha", "th": "ศรีกรีฑา"}},
+      {"code": "YL11", "name": {"en": "Hua Mak", "th": "หัวหมาก"}},
+      {"code": "YL12", "name": {"en": "Kalantan", "th": "กลันตัน"}},
+      {"code": "YL13", "name": {"en": "Si Nut", "th": "ศรีนุช"}},
+      {"code": "YL14", "name": {"en": "Srinagarindra 38", "th": "ศรีนครินทร์ 38"}},
+      {"code": "YL15", "name": {"en": "Suan Luang Rama IX", "th": "สวนหลวง ร.9"}},
+      {"code": "YL16", "name": {"en": "Si Udom", "th": "ศรีอุดม"}},
+      {"code": "YL17", "name": {"en": "Si Iam", "th": "ศรีเอี่ยม"}},
+      {"code": "YL18", "name": {"en": "Si La Salle", "th": "ศรีลาซาล"}},
+      {"code": "YL19", "name": {"en": "Si Bearing", "th": "ศรีแบริ่ง"}},
+      {"code": "YL20", "name": {"en": "Si Dan", "th": "ศรีด่าน"}},
+      {"code": "YL21", "name": {"en": "Si Thepha", "th": "ศรีเทพา"}},
+      {"code": "YL22", "name": {"en": "Thipphawan", "th": "ทิพวัล"}},
+      {"code": "YL23", "name": {"en": "Samrong", "th": "สำโรง"}}
+    ]
+  },
+  {
+    "id": "pink",
+    "name": {"en": "Pink Line", "th": "สายสีชมพู"},
+    "stations": [
+      {"code": "PK01", "name": {"en": "Nonthaburi Civic Center", "th": "ศูนย์ราชการนนทบุรี"}},
+      {"code": "PK02", "name": {"en": "Khae Rai", "th": "แคราย"}},
+      {"code": "PK03", "name": {"en": "Sanambin Nam", "th": "สนามบินน้ำ"}},
+      {"code": "PK04", "name": {"en": "Samakkhi", "th": "สามัคคี"}},
+      {"code": "PK05", "name": {"en": "Royal Irrigation Department", "th": "กรมชลประทาน"}},
+      {"code": "PK06", "name": {"en": "Yaek Pak Kret", "th": "แยกปากเกร็ด"}},
+      {"code": "PK07", "name": {"en": "Pak Kret Bypass", "th": "เลี่ยงเมืองปากเกร็ด"}},
+      {"code": "PK08", "name": {"en": "Chaeng Watthana-Pak Kret 28", "th": "แจ้งวัฒนะ-ปากเกร็ด 28"}},
+      {"code": "PK09", "name": {"en": "Si Rat", "th": "ศรีรัช"}},
+      {"code": "PK10", "name": {"en": "Muang Thong Thani", "th": "เมืองทองธานี"}, "tokens": ["Impact"]},
+      {"code": "PK11", "name": {"en": "Chaeng Watthana 14", "th": "แจ้งวัฒนะ 14"}},
+      {"code": "PK12", "name": {"en": "Government Complex", "th": "ศูนย์ราชการเฉลิมพระเกียรติ"}, "tokens": ["แจ้งวัฒนะ"]},
+      {"code": "PK13", "name": {"en": "National Telecom", "th": "โทรคมนาคมแห่งชาติ"}, "tokens": ["NT"]},
+      {"code": "PK14", "name": {"en": "Lak Si", "th": "หลักสี่"}},
+      {"code": "PK15", "name": {"en": "Rajabhat Phranakhon", "th": "ราชภัฏพระนคร"}},
+      {"code": "PK16", "name": {"en": "Wat Phra Sri Mahathat", "th": "วัดพระศรีมหาธาตุ"}},
+      {"code": "PK17", "name": {"en": "Ram Inthra 3", "th": "รามอินทรา 3"}},
+      {"code": "PK18", "name": {"en": "Lat Pla Khao", "th": "ลาดปลาเค้า"}},
+      {"code": "PK19", "name": {"en": "Ram Inthra Kor Mor 4", "th": "รามอินทรา กม.4"}, "tokens": ["Ram Inthra Km.4"]},
+      {"code": "PK20", "name": {"en": "Maiyalap", "th": "มัยลาภ"}},
+      {"code": "PK21", "name": {"en": "Vacharaphol", "th": "วัชรพล"}},
+      {"code": "PK22", "name": {"en": "Ram Inthra Kor Mor 6", "th": "รามอินทรา กม.6"}},
+      {"code": "PK23", "name": {"en": "Khu Bon", "th": "คู้บอน"}, "tokens": ["คูบอน"]},
+      {"code": "PK24", "name": {"en": "Ram Inthra Kor Mor 9", "th": "รามอินทรา กม.9"}},
+      {"code": "PK25", "name": {"en": "Outer Ring Road-Ram Inthra", "th": "วงแหวนรามอินทรา"}, "tokens": ["Outer Ring–Ram Inthra", "วงแหวนตะวันออก–รามอินทรา"]},
+      {"code": "PK26", "name": {"en": "Nopparat", "th": "นพรัตน์"}},
+      {"code": "PK27", "name": {"en": "Bang Chan", "th": "บางชัน"}},
+      {"code": "PK28", "name": {"en": "Setthabutbamphen", "th": "เศรษฐบุตรบำเพ็ญ"}},
+      {"code": "PK29", "name": {"en": "Min Buri Market", "th": "ตลาดมีนบุรี"}},
+      {"code": "PK30", "name": {"en": "Min Buri", "th": "มีนบุรี"}},
+      {"code": "MT01", "name": {"en": "Impact Muang Thong Thani", "th": "อิมแพ็ค เมืองทองธานี"}},
+      {"code": "MT02", "name": {"en": "Lake Muang Thong Thani", "th": "ทะเลสาบเมืองทองธานี"}}
+    ]
+  }
+]
