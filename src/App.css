@@ -26,18 +26,18 @@
   color-scheme: dark;
   --ink: #e4eee9;
   --ink-soft: #9fb1a8;
-  --page: #0e1613;
-  --surface: #16211c;
+  --page: #080d0b;
+  --surface: #0f1714;
   --edge: 190, 225, 210;
   --teal: #3dbab3;
-  --hover: #1e2b25;
-  --pressed: #27372f;
-  --search: #22302a;
-  --search-focus: #293932;
-  --control: #34463d;
-  --control-hover: #40554b;
-  --control-pressed: #4d6459;
-  --floor: #2d2818;
+  --hover: #17221d;
+  --pressed: #202d27;
+  --search: #1b2621;
+  --search-focus: #212e29;
+  --control: #2d3c34;
+  --control-hover: #384b42;
+  --control-pressed: #445a50;
+  --floor: #252113;
 }
 
 .app-root {
