@@ -38,6 +38,7 @@ export const UI_TEXT = {
     en: "No station found. Try a code such as N8 for Mo Chit.",
     th: "ไม่พบสถานี ลองค้นด้วยรหัส เช่น N8 สำหรับหมอชิต",
   },
+  darkMode: { en: "Dark mode", th: "โหมดมืด" },
   languageToggle: { en: "Language selection", th: "เลือกภาษา" },
   siteAuthor: { en: "By apiwit", th: "By apiwit" },
 } as const;

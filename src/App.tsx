@@ -16,6 +16,7 @@ import { RouteResult } from "./components/RouteResult";
 import { Spaceship } from "./components/Spaceship";
 import { StationCode } from "./components/StationCode";
 import { StationDrawer } from "./components/StationDrawer";
+import { ThemeToggle } from "./components/ThemeToggle";
 
 const LOCALE_LABEL: Record<Locale, string> = {
   en: "EN",
@@ -198,6 +199,7 @@ function App() {
   return (
     <div className="app-root" ref={rootRef} inert={underAttack}>
       <header className="app-header">
+        <ThemeToggle />
         <div
           className="language-toggle"
           role="group"

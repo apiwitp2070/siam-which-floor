@@ -17,6 +17,21 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Chonburi&display=swap"
     />
+    <script>
+      // Runs before the first paint, so dark mode never flashes white.
+      (() => {
+        let theme;
+        try {
+          theme = localStorage.getItem("app-theme");
+        } catch {
+          // Storage is blocked, so follow the device.
+        }
+        theme ??= matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
     <title>Siam Which Floor</title>
   </head>
   <body>

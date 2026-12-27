@@ -6,8 +6,8 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: #ffffff;
-  color: rgba(6, 29, 19, 0.9);
+  background: var(--page);
+  color: var(--ink);
 }
 
 *,
@@ -18,7 +18,7 @@
 
 body {
   margin: 0;
-  background: #ffffff;
+  background: var(--page);
 }
 
 #root {
