@@ -1,7 +1,11 @@
 :root {
   --ink: #061d13;
   --ink-soft: #48584f;
-  --mode-change: 450ms cubic-bezier(0.22, 1, 0.36, 1);
+  --mode-change: 500ms cubic-bezier(0.65, 0, 0.35, 1);
+  /* The origin input is only visible while it has its full height, so its
+     collapsing edge never cuts through it. */
+  --fade-out: opacity 180ms ease-out;
+  --fade-in: opacity 180ms ease-out 330ms;
   --placeholder: rgba(0, 74, 53, 0.42);
   --teal: #007874;
   --hairline: rgba(0, 74, 53, 0.18);
@@ -162,6 +166,7 @@
   /* Moves the title mostly while its word is hidden, 450ms into each effect. */
   .main-wrapper:has(.title-button:not([data-effect="flip"])) {
     --mode-change: 600ms cubic-bezier(0.7, 0, 0.3, 1) 150ms;
+    --fade-in: opacity 180ms ease-out 540ms;
   }
 
   .title-button:not([data-effect="flip"]) {
@@ -582,7 +587,7 @@
   grid-template-rows: 1fr;
   /* Room for focus rings, which the clipping would cut off. */
   margin: 0 -0.25rem;
-  transition: grid-template-rows var(--mode-change), opacity var(--mode-change);
+  transition: grid-template-rows var(--mode-change), var(--fade-in);
 }
 
 .trip-field.is-from .trip-field-content {
@@ -598,6 +603,7 @@
 .trip-field.is-from[inert] {
   grid-template-rows: 0fr;
   opacity: 0;
+  transition: grid-template-rows var(--mode-change), var(--fade-out);
 }
 
 /* Sits between the inputs, in line with their clear buttons. */
@@ -615,11 +621,12 @@
   background: none;
   color: var(--teal);
   cursor: pointer;
-  transition: background 150ms ease, opacity var(--mode-change);
+  transition: background 150ms ease, var(--fade-in);
 }
 
 .swap-button[inert] {
   opacity: 0;
+  transition: var(--fade-out);
 }
 
 .line-icon {
@@ -1337,6 +1344,7 @@
   .trip-form,
   .title-flip,
   .trip-field.is-from,
+  .trip-field.is-from[inert],
   .drawer,
   .drawer[data-ending-style] {
     transition: none;
